@@ -1,6 +1,12 @@
 # 火花助手 · Android 手机后台版
 
-版本：0.8-configurable-time。个人项目，不是抖音官方产品。
+个人开发的非官方抖音火花助手。可在 Android 手机上定时检查火花状态，跳过当天已发送消息的会话，并在重启后恢复排程。  
+An unofficial Android app for Douyin streaks. It schedules checks, skips chats you’ve already messaged that day and restores the schedule after a reboot.
+
+[验证进度 / Test status](docs/STATUS.md) · [定时测试 / Scheduling tests](spark-engine/tests/DailyTimeTest.java) · [去重测试 / Message checks](background-streak-policy/today-messages.test.mjs)
+
+版本：0.8-configurable-time。完整定时批次仍待验证。  
+Version 0.8. End-to-end verification of a scheduled batch is still pending.
 
 首次授权后在手机独立运行，按所选北京时间检查已识别的火花关系（默认22:00，可自选小时和分钟）。发送前读取当天服务端私聊记录：你今天已经发过消息或表情就跳过，不因对方尚未回复而重复发送。只有官方当前状态明确待续、且确认你今天没有发送的私聊，才尝试发送一个普通表情；已续、重燃中、未知、读取失败及当天已尝试的会话均跳过。发送前以账号/会话/北京时间日期持久化记录，发送后区分消息回执和官方点亮结果。
 
